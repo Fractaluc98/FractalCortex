@@ -1,5 +1,7 @@
 name: build
 on: [push, workflow_dispatch]
+permissions:
+  contents: write
 jobs:
   windows:
     runs-on: windows-latest
@@ -29,5 +31,36 @@ jobs:
           name: FractalCortex (latest build)
           prerelease: true
           files: FractalCortex-Windows.zip
-    permissions:
-      contents: write
+
+  mac:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: DSP test
+        run: |
+          cmake --build build --target dsp_test -j3
+          ./build/dsp_test
+      - name: Build VST3 + AU (Universal)
+        run: cmake --build build --target FractalCortex_VST3 FractalCortex_AU -j3
+      - name: Sign (ad-hoc) and zip
+        run: |
+          A=build/FractalCortex_artefacts/Release
+          codesign --force --deep -s - "$A/VST3/FractalCortex.vst3"
+          codesign --force --deep -s - "$A/AU/FractalCortex.component"
+          lipo -info "$A/VST3/FractalCortex.vst3/Contents/MacOS/FractalCortex"
+          mkdir -p pkg && cp -R "$A/VST3/FractalCortex.vst3" "$A/AU/FractalCortex.component" pkg/
+          ditto -c -k pkg FractalCortex-Mac.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FractalCortex-Mac
+          path: FractalCortex-Mac.zip
+      - name: Publish release "latest"
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: FractalCortex (latest build)
+          prerelease: true
+          files: FractalCortex-Mac.zip

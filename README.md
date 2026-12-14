@@ -11,7 +11,7 @@ eine eigene Function (Hüllkurve + Oszillator), die FOCUS, BLOOM, BEND und SWELL
 - 11 Werkspresets, eigene Presets in `Dokumente\FractalCortex\Presets`
 - Fenster skalierbar 60–200 %
 
-Format: VST3, Windows 64-bit. Build per GitHub Actions (`.github/workflows/build.yml`).
+Formate: VST3 (Windows 64-bit, macOS Universal) und AU (macOS). Build per GitHub Actions (`.github/workflows/build.yml`).
 
 ## Installieren / Updaten (Windows)
 
@@ -22,3 +22,13 @@ irm https://raw.githubusercontent.com/Fractaluc98/fractalcortex/main/install.ps1
 ```
 
 Lädt die neueste Version, legt eine alte Version in den Papierkorb und installiert nach `C:\Program Files\Common Files\VST3`.
+
+## Installieren / Updaten (Mac)
+
+Terminal öffnen und einfügen:
+
+```
+curl -fsSL https://raw.githubusercontent.com/Fractaluc98/fractalcortex/main/install-mac.sh | bash
+```
+
+Lädt die neueste Version, legt alte Versionen in den Papierkorb, installiert VST3 und AU in `~/Library/Audio/Plug-Ins` und öffnet Ableton Live 12.
