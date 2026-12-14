@@ -1,0 +1,33 @@
+name: build
+on: [push, workflow_dispatch]
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
+      - name: DSP test
+        shell: bash
+        run: |
+          cmake --build build --target dsp_test --config Release
+          ./build/Release/dsp_test.exe
+      - name: Build VST3
+        run: cmake --build build --target FractalCortex_VST3 --config Release
+      - name: Zip
+        shell: pwsh
+        run: Compress-Archive -Path build/FractalCortex_artefacts/Release/VST3/FractalCortex.vst3 -DestinationPath FractalCortex-Windows.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: FractalCortex-Windows
+          path: FractalCortex-Windows.zip
+      - name: Publish release "latest"
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: latest
+          name: FractalCortex (latest build)
+          prerelease: true
+          files: FractalCortex-Windows.zip
+    permissions:
+      contents: write
