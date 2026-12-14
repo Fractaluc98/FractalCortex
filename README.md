@@ -12,3 +12,13 @@ eine eigene Function (Hüllkurve + Oszillator), die FOCUS, BLOOM, BEND und SWELL
 - Fenster skalierbar 60–200 %
 
 Format: VST3, Windows 64-bit. Build per GitHub Actions (`.github/workflows/build.yml`).
+
+## Installieren / Updaten (Windows)
+
+PowerShell öffnen und einfügen:
+
+```
+irm https://raw.githubusercontent.com/Fractaluc98/fractalcortex/main/install.ps1 | iex
+```
+
+Lädt die neueste Version, legt eine alte Version in den Papierkorb und installiert nach `C:\Program Files\Common Files\VST3`.
