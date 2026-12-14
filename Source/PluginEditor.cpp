@@ -581,8 +581,8 @@ void FractalCortexEditor::layoutContent()
     secOut    = { 1008, 394, 100, 294 };
 
     // top bar
-    prevBtn.setBounds (292, 13, 26, 24);
-    presetBox.setBounds (322, 13, 250, 24);
+    prevBtn.setBounds (312, 13, 26, 24);
+    presetBox.setBounds (342, 13, 230, 24);
     nextBtn.setBounds (576, 13, 26, 24);
     saveBtn.setBounds (614, 13, 62, 24);
     deleteBtn.setBounds (680, 13, 70, 24);
@@ -606,15 +606,15 @@ void FractalCortexEditor::layoutContent()
 
     auto knobAt = [] (juce::Component& k, juce::Rectangle<int> sec, int col, int row)
     {
-        k.setBounds (sec.getX() + 8 + col * 96, sec.getY() + 30 + row * 118, 92, 112);
+        k.setBounds (sec.getX() + 8 + col * 96, sec.getY() + 28 + row * 108, 92, 104);
     };
     knobAt (kWeb, secWeb, 0, 0); knobAt (kSize, secWeb, 1, 0); knobAt (kDecay, secWeb, 2, 0);
     knobAt (kDiffuse, secWeb, 0, 1); knobAt (kColor, secWeb, 1, 1);
-    syncBtn.setBounds (secWeb.getX() + 210, secWeb.getY() + 168, 78, 22);
-    sizeNoteBox.setBounds (secWeb.getX() + 210, secWeb.getY() + 198, 78, 24);
+    syncBtn.setBounds (secWeb.getX() + 210, secWeb.getY() + 158, 78, 22);
+    sizeNoteBox.setBounds (secWeb.getX() + 210, secWeb.getY() + 188, 78, 24);
 
-    kCouple.setBounds (secStereo.getX() + 9, secStereo.getY() + 30, 92, 112);
-    kSkew.setBounds (secStereo.getX() + 9, secStereo.getY() + 148, 92, 112);
+    kCouple.setBounds (secStereo.getX() + 9, secStereo.getY() + 28, 92, 104);
+    kSkew.setBounds (secStereo.getX() + 9, secStereo.getY() + 136, 92, 104);
 
     knobAt (kRise, secFn, 0, 0); knobAt (kFall, secFn, 1, 0); knobAt (kCurve, secFn, 2, 0);
     knobAt (kStrength, secFn, 0, 1); knobAt (kSpread, secFn, 1, 1); knobAt (kSpan, secFn, 2, 1);
@@ -623,15 +623,15 @@ void FractalCortexEditor::layoutContent()
 
     auto touchAt = [] (juce::Component& k, juce::Rectangle<int> sec, int col, int row)
     {
-        k.setBounds (sec.getX() + 4 + col * 82, sec.getY() + 30 + row * 118, 82, 112);
+        k.setBounds (sec.getX() + 4 + col * 82, sec.getY() + 28 + row * 108, 82, 104);
     };
     touchAt (kFocus, secTouch, 0, 0); touchAt (kBloom, secTouch, 1, 0); touchAt (kBend, secTouch, 2, 0);
     touchAt (kOsc, secTouch, 0, 1); touchAt (kRate, secTouch, 2, 1);
-    shapeBox.setBounds (secTouch.getX() + 92, secTouch.getY() + 190, 70, 38);
+    shapeBox.setBounds (secTouch.getX() + 92, secTouch.getY() + 176, 70, 38);
     swellSlider.setBounds (secTouch.getX() + 62, secTouch.getBottom() - 30, 150, 18);
 
-    kMix.setBounds (secOut.getX() + 4, secOut.getY() + 30, 92, 112);
-    kOut.setBounds (secOut.getX() + 4, secOut.getY() + 148, 92, 112);
+    kMix.setBounds (secOut.getX() + 4, secOut.getY() + 28, 92, 104);
+    kOut.setBounds (secOut.getX() + 4, secOut.getY() + 136, 92, 104);
 }
 
 void FractalCortexEditor::paintContent (juce::Graphics& g)
@@ -669,13 +669,17 @@ void FractalCortexEditor::paintContent (juce::Graphics& g)
         g.setColour (col::verdiHi);
         g.fillEllipse (cx - 3, cy - 3, 6, 6);
 
+        const auto f1 = sans (19.f, true).withExtraKerningFactor (0.18f), f2 = sans (19.f, false).withExtraKerningFactor (0.18f);
+        const float w1 = juce::GlyphArrangement::getStringWidth (f1, "FRACTAL");
         juce::ColourGradient tg (col::titanHi, 50, 12, col::titanMid, 50, 38, false);
         g.setGradientFill (tg);
-        drawSpaced (g, "FRACTAL", { 52, 9, 120, 32 }, sans (19.f, true), 0.3f);
+        g.setFont (f1);
+        g.drawText ("FRACTAL", juce::Rectangle<float> (52, 9, w1 + 4, 32), juce::Justification::centredLeft, false);
         g.setColour (col::copperHi);
-        drawSpaced (g, "CORTEX", { 160, 9, 120, 32 }, sans (19.f, false), 0.3f);
+        g.setFont (f2);
+        g.drawText ("CORTEX", juce::Rectangle<float> (52 + w1 + 8, 9, 110, 32), juce::Justification::centredLeft, false);
         g.setColour (col::label);
-        drawSpaced (g, "PRESET", { 236, 13, 56, 24 }, mono (9.f, true), 0.2f);
+        drawSpaced (g, "PRESET", { 262, 13, 50, 24 }, mono (9.f, true), 0.2f);
 
         g.setColour (col::text.withAlpha (0.85f));
         drawSpaced (g, statusText, { 896, 13, 212, 24 }, mono (10.f), 0.05f, juce::Justification::centredRight);
